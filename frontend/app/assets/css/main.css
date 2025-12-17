@@ -1,0 +1,522 @@
+@import "tailwindcss";
+@import "./tailwind-inline.css";
+
+
+@theme {
+    /* Breakpoints */
+    --breakpoint-xs: 575px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-md-max: 996px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1400px;
+
+    /* Container */
+    --container-padding: 1.5rem;
+    --container-sm: 100%;
+    --container-md: 768px;
+    --container-lg: 1024px;
+    --container-xl: 1352px;
+
+    /* Fonts */
+    --font-josefin: "Josefin Sans", sans-serif;
+
+    /* Colors */
+    --color-primary: #ffded4;
+    --color-primary-1: #f3f3f3;
+    --color-secondary: #ff6666;
+    --color-tertiary: #f69679;
+    --color-border: #99A1Af;
+
+    /* Font sizes */
+    --text-10: 0.625rem;
+    --leading-10: 0.625rem;
+
+    --text-11: 11px;
+    --leading-11: 11px;
+
+    --text-13: 13px;
+    --leading-13: 15px;
+
+    --text-15: 0.9375rem;
+    --leading-15: 17px;
+
+    /* Content */
+    --content-link: url("/assets/images/degree-cap.png");
+
+    /* z-index */
+    --z--1: -1;
+
+    /* Aspect ratio */
+    --aspect-4: 4/1;
+
+    /* Clip path */
+    --clip-inset: inset(0 100% 0 0);
+
+    /* Backgrounds */
+    --bg-image: url("/images/background.jpg");
+    --bg-page-top-image: url("/images/usa-banner.jpg");
+    --bg-query-top-image: url("/images/query-header.jpg");
+    --bg-gradient-radial: radial-gradient(circle closest-side, var(--tw-gradient-stops));
+
+    /* Animations */
+    --animate-zoom: zoom .3s linear 1;
+    --animate-shake: shake .5s ease-in-out 1;
+    --animate-fly-to-cart: fly_to_cart 1s ease-in-out;
+    --animate-header-slide: header_slide 1s ease-in-out;
+    --animate-loading-data: loading_data 1s steps(4) infinite;
+    --animate-loading-rotate: loading_rotate 2.5s linear infinite;
+    --animate-text-error: text_error 4s ease-in-out 1;
+}
+
+/* Keyframes */
+@keyframes zoom {
+    0% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.2)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0)
+    }
+
+    25% {
+        transform: translateX(-5px)
+    }
+
+    75% {
+        transform: translateX(5px)
+    }
+
+    100% {
+        transform: translateX(0)
+    }
+}
+
+@keyframes fly_to_cart {
+    0% {
+        left: 0;
+        top: 0;
+        transform: scale(1)
+    }
+
+    45% {
+        left: var(--left);
+        top: var(--top);
+        transform: scale(0.2)
+    }
+
+    50% {
+        left: var(--left);
+        top: var(--top);
+        transform: scale(0.2)
+    }
+
+    80% {
+        left: var(--left);
+        top: var(--top);
+        transform: scale(0.1)
+    }
+
+    90% {
+        left: var(--left);
+        top: var(--top);
+        transform: scale(0.1)
+    }
+
+    100% {
+        left: calc(var(--left) + 40px);
+        top: var(--top);
+        transform: scale(0);
+        opacity: 0
+    }
+}
+
+@keyframes header_slide {
+    0% {
+        height: 0;
+        overflow: hidden
+    }
+
+    100% {
+        height: auto;
+        overflow: visible
+    }
+}
+
+@keyframes loading_data {
+    to {
+        clip-path: inset(0 -34% 0 0)
+    }
+}
+
+@keyframes loading_rotate {
+    0% {
+        transform: rotate(0deg)
+    }
+
+    100% {
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes text_error {
+    0% {
+        left: 33.33%
+    }
+
+    15% {
+        left: -10px
+    }
+
+    30% {
+        left: calc(100% - 30%)
+    }
+
+    50% {
+        left: 33.33%
+    }
+
+    55% {
+        transform: scale(1.2)
+    }
+
+    65% {
+        transform: scale(1.5)
+    }
+
+    90% {
+        transform: scale(1.5)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+html {
+    @apply text-[1rem] font-normal font-josefin;
+}
+.input-control {
+    @apply border-b border-gray-300 w-full py-2 px-3 pr-8 outline-none text-base focus:ring-primary focus:border-primary sm:text-sm;
+}
+
+.container {
+    @apply mx-auto;
+}
+
+/* top navigation */
+.top-navigation {
+    @apply flex items-center capitalize gap-2 text-13;
+}
+
+.top-nav-item {
+    @apply relative border-gray-700 last:border-0;
+}
+
+.top-nav-link {
+    @apply block transition-all duration-300 hover:text-secondary px-2;
+}
+
+/* social media */
+.social-media {
+    @apply hidden md:flex flex-row justify-start items-center gap-3 text-xl;
+}
+
+.social-media-link {
+    @apply transition-all duration-300 hover:text-secondary;
+}
+
+.logo {
+    @apply uppercase font-extrabold text-center text-2xl italic;
+}
+
+/* shop tools. search, whishlist, cart */
+.shop-tools {
+    @apply flex flex-row justify-end items-center gap-5;
+}
+
+.shop-tools-item {
+    @apply hidden md:flex items-center relative;
+}
+
+.shop-tools-link {
+    @apply text-3xl cursor-pointer;
+}
+
+/* login section */
+.login-section {
+    @apply fixed top-0 w-full lg:h-screen bg-black/50 z-50 flex justify-end transition-all duration-300;
+}
+.social-meida-login {
+    @apply flex items-center justify-center gap-2 py-2 bg-blue-600 text-white rounded-sm text-sm font-semibold uppercase italic ;
+}
+.toggle-password {
+    @apply absolute top-1/2 -translate-y-1/2 right-0 text-lg cursor-pointer transition-all duration-300;
+}
+
+/* customer navigation */
+.customer-popup-nav {
+    @apply pt-2 absolute top-full right-0 w-full z-50 transition-all duration-300 origin-top;
+}
+.customer-popup-nav-group {
+    @apply bg-primary text-13 text-black py-2 rounded-br-md rounded-bl-md;
+}
+.customer-popup-nav-link {
+    @apply block py-1.5 px-2 transition-all duration-300 hover:pl-3 cursor-pointer;
+}
+
+/* search section */
+.search-section {
+    @apply fixed top-0 w-full h-screen bg-black/50 z-50 flex justify-end transition-all duration-300;
+}
+
+/* navigation */
+.navigation {
+    @apply fixed top-0 bottom-0 w-full overflow-auto lg:overflow-visible bg-white z-50 transition-all duration-300 lg:block lg:static lg:right-0 lg:bg-transparent lg:py-4;
+}
+
+.close-navigation {
+    @apply text-3xl transition-all duration-300 hover:rotate-180 hover:text-secondary cursor-pointer;
+}
+
+.nav-group {
+    @apply flex flex-col pl-5 pr-2 overflow-auto lg:overflow-visible lg:flex-row lg:justify-center lg:items-center gap-3 lg:gap-5 text-base;
+}
+
+.nav-item {
+    @apply relative;
+}
+
+.nav-link {
+    @apply block transition-all duration-300 hover:text-secondary;
+}
+
+.nav-sub-group {
+    @apply rounded lg:rounded-none lg:absolute lg:top-full lg:left-0 lg:w-60 bg-primary z-50 text-sm lg:rounded-md lg:overflow-auto lg:group-hover:block;
+}
+
+/* index categories */
+.category-link {
+    @apply text-center flex flex-col justify-center items-center gap-5 shadow bg-primary-1 py-5 px-1.5 rounded-md transition-all duration-300 hover:bg-primary;
+}
+
+/* tap section */
+.tab {
+    @apply md:flex flex-row justify-center items-center mb-10;
+}
+
+.tab-item {
+    @apply px-2 md:px-5 lg:px-20 pb-2 md:pb-5 mb-2 md:mb-0 text-sm md:text-base lg:text-lg capitalize border-b transition-all duration-300 !cursor-pointer relative;
+}
+
+.tab-item::after {
+    @apply !cursor-pointer content-[''] absolute top-full left-0 w-0 h-px bg-secondary rotate-y-0 transition-all duration-500 hover:rotate-y-0;
+}
+
+.tab-item.active::after {
+    @apply w-full;
+}
+
+.tab-content {
+    @apply absolute top-0 left-0 w-full h-full scale-0 transition-all duration-300;
+}
+
+.tab-content.active {
+    @apply relative scale-100;
+}
+
+/* product */
+.card {
+    @apply flex flex-col gap-3 relative mx-auto;
+}
+
+.card-header {
+    @apply overflow-hidden relative bg-gray-100/70 p-3 mb-6 mx-auto;
+}
+
+.card-header > .product-image {
+    @apply overflow-hidden mb-6 relative cursor-pointer;
+}
+
+.card-header > .product-image > img {
+    @apply transition-all duration-700 lg:w-[326px] lg:h-[326px] scale-100 group-hover:scale-125 p-6 object-cover;
+}
+
+.product-icon-group {
+    @apply absolute left-1/2 -translate-x-1/2 flex flex-row justify-center items-center rounded;
+}
+.product-icon-item {
+    @apply w-12 h-12 flex justify-center items-center bg-white border-r last:border-0 cursor-pointer transition-all duration-300 hover:text-secondary relative;
+}
+
+.card-icon {
+    @apply w-12 h-12 flex justify-center items-center bg-white border-r last:border-0 cursor-pointer transition-all duration-300 hover:text-secondary relative;
+}
+
+/* add section */
+.add-group {
+    @apply grid md:grid-cols-3 lg:grid-cols-4 gap-5;
+}
+.add-item {
+    @apply block p-5 border border-gray-200 rounded-md shadow-md relative bottom-0 transition-all duration-300 hover:bottom-3;
+}
+
+/* footer navigation */
+.footer-nav-title {
+    @apply text-2xl mb-3 uppercase;
+}
+.footer-nav-link {
+    @apply block capitalize py-1 transition-all duration-300 hover:text-secondary hover:pl-1;
+}
+
+/* form section */
+.form-control {
+    @apply w-full border h-10 rounded-md px-3 outline-none transition-all duration-300 focus:border-secondary;
+}
+
+/* cart section */
+
+.cart-section {
+    @apply fixed top-0 w-full h-screen bg-black/50 z-50 flex justify-end transition-all duration-300
+}
+.cart-top-count {
+    @apply w-5 h-5 bg-secondary absolute -bottom-1 -right-1 rounded-full flex justify-center items-center text-xs text-white cursor-pointer pointer-events-none;
+}
+
+
+.product-table table {
+    @apply w-full border !rounded-sm;
+}
+
+.product-table table>tbody>tr {
+    @apply border-b last:border-none *:py-1 *:px-1.5 *:text-left;
+}
+
+.product-table table>tbody>tr>th {
+    @apply border-r last:border-none;
+}
+
+.product-table table>tbody>tr>th:first-child {
+    @apply w-[20%];
+}
+
+.product-table table>tbody>tr>td {
+    @apply border-r last:border-none;
+}
+
+/* cart table */
+.cart-table > tbody > tr {
+    @apply border-b last:border-none border-border *:py-3 *:px-2 *:border-r *:last:border-none *:border-border;
+}
+.cart-table > tbody > tr > th,
+.cart-table > tbody > tr > td {
+    @apply text-sm;
+}
+.cart-table > tbody > tr > th:first-child,
+.cart-table > tbody > tr > td:first-child {
+    @apply w-[5%];
+}
+.cart-table > tbody > tr > th:nth-child(2),
+.cart-table > tbody > tr > td:nth-child(2) {
+    @apply w-[50%];
+}
+.cart-table > tbody > tr > th:nth-child(3),
+.cart-table > tbody > tr > td:nth-child(3) {
+    @apply w-[5%];
+}
+.cart-table > tbody > tr > th:nth-child(4),
+.cart-table > tbody > tr > td:nth-child(4) {
+    @apply w-[20%] text-end;
+}
+.cart-table > tbody > tr > th:last-child,
+.cart-table > tbody > tr > td:last-child {
+    @apply w-[20%] text-end;
+}
+
+.custom-select {
+    @apply relative border rounded-md overflow-hidden;
+}
+
+.custom-select>span {
+    @apply absolute right-0.5 top-1/2 -translate-y-1/2 bg-white h-full box-content flex items-center cursor-pointer pointer-events-none;
+}
+
+.custom-select>select {
+    @apply w-full h-10 px-3 pr-6 outline-none transition-all duration-300 focus:border-secondary;
+}
+
+.h-search-item {
+    height: calc(100vh - 150px);
+}
+
+.h-cart-item {
+    height: calc(100vh - 218px);
+}
+
+.h-nav-screen {
+    height: calc(100vh - 82px);
+}
+
+@media screen and (min-width: 1024px) {
+    .h-sub-nav-group {
+        height: calc(100vh - 200px);
+    }
+}
+
+.h-filter-screen {
+    height: calc(100vh - 100px);
+}
+
+ /* Button styles */
+ .close-btn {
+    @apply text-3xl transition-all duration-300 hover:rotate-180 hover:text-secondary cursor-pointer;
+ }
+
+ /* Link style */
+ 
+
+/* Swiper styles */
+.swiper-nav {
+    @apply absolute top-1/2 -translate-y-1/2 z-50 w-9 h-9 bg-white backdrop-blur-xl flex justify-center items-center rounded-full cursor-pointer shadow-lg hover:bg-secondary hover:text-white transition-all duration-300;
+}
+.swiper-nav.prev {
+    @apply left-0;
+}
+.swiper-nav.next {
+    @apply right-0;
+}
+.swiper-pagination-bullet {
+    @apply w-4 h-4 mx-2 rounded-full bg-gray-400 cursor-pointer;
+}
+.swiper-pagination-bullet-active {
+    @apply bg-secondary;
+}
+
+.filter-header {
+    @apply flex flex-row justify-between items-center py-3 font-bold cursor-pointer;
+}
+
+.product-slider-thumb {
+    @apply !w-24 !mr-1 opacity-30 cursor-pointer;
+}
+
+.product-slider-thumb.swiper-slide-thumb-active {
+    @apply opacity-100 border border-secondary;
+}
+
+.loader {
+    width: 20px;
+    aspect-ratio: 4;
+    background: radial-gradient(circle closest-side, #000 50%, #0000) 0 / calc(100% / 3) 100% space;
+    clip-path: inset(0 100% 0 0);
+}

@@ -1,0 +1,14 @@
+@source inline('grid-cols-3');
+@source inline('grid-cols-4');
+@source inline('grid-cols-5');
+@source inline('grid-cols-6');
+@source inline('grid-cols-7');
+@source inline('grid-cols-8');
+@source inline('grid-cols-9');
+@source inline('grid-cols-10');
+@source inline('grid-cols-11');
+@source inline('grid-cols-12');
+@source inline('hidden');
+@source inline('flex');
+@source inline('rotate-0');
+@source inline('right-full');
