@@ -1,4 +1,4 @@
-export class xMultiImageUpload {
+export default class xMultiImageUpload {
     constructor({
         name = "image",
         containerSelector = ".single-image",
@@ -66,7 +66,7 @@ export class xMultiImageUpload {
 
         uploadLabel.innerHTML = `
             <input type="file" class="hidden" ${this.multiple ? "multiple" : ""} accept="image/*" name="${this.name}">
-            <p class="text-gray-400 absolute top-1/2 -translate-y-1/2 w-full text-center font-semibold italic">Click or drag & drop</p>
+            <p class="text-gray-400 absolute top-1/2 -translate-y-1/2">Click or drag & drop</p>
         `;
 
         this.fileInput = uploadLabel.querySelector("input[type=file]");

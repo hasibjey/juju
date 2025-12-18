@@ -52,7 +52,6 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- Custom js -->
     <script src="{{ asset('js/x-texteditor.js') }}"></script>
-    <script src="{{ asset('js/x_multi_selector.js') }}"></script>
     <script src="{{ asset('js/destroy.js') }}"></script>
     {{ $js ?? '' }}
 </body>

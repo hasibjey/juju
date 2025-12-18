@@ -1,48 +1,91 @@
-<x-guest-layout>
-    <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
-        <h2 class="text-2xl font-bold mb-6 text-center">Admin Registration</h2>
-        <form method="POST" action="{{ route('register') }}">
-            @csrf
-            <div class="mb-4">
-                <label for="name" class="block text-gray-700">Name</label>
-                <input id="name" type="text" name="name" required autofocus
-                       class="w-full px-3 py-1.5 border rounded @error('name') border-red-500 @enderror"
-                       value="{{ old('name') }}">
-                @error('name')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                @enderror
+<x-app-layout>
+    <x-slot name="title">Admins information</x-slot>
+
+    <div class="h-screen-content overflow-auto">
+        <!-- Breadcrumb -->
+        <x-ui-breadcrumb :breadcrumbs="['Dashboard' => route('dashboard'), 'Admin' => '']" />
+
+        <!-- Content -->
+        <div class="px-3">
+            <div class="flex flex-row gap-5">
+                <!-- Data -->
+                <div class="w-8/12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Admins information</h2>
+                            <div class="card-setting">
+                                <x-ui-search />
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            @if ($items)
+                                <div class="table-container overflow-x-auto">
+                                    <table>
+                                        <tr>
+                                            <th class="w-[5%]">#</th>
+                                            <th class="w-[40%]">Name</th>
+                                            <th class="w-[40%]">Email</th>
+                                            <th class="w-[15%]">Action</th>
+                                        </tr>
+                                        @foreach ($items as $key => $item)
+                                            <tr>
+                                                <th>{{ ++$key }}</th>
+                                                <td>{{ $item->name }}</td>
+                                                <td>{{ $item->email }}</td>
+                                                <td>
+                                                    <x-table-buttonGroup :url="['delete' => route('admins.destroy', [encrypt($item->id)])]">
+                                                        <a href="{{ route('admins.password.reset', ['id' => encrypt($item->id)]) }}" class="btn btn-info" title="Reset password">
+                                                           <i class="fas fa-sync-alt"></i>
+                                                        </a>
+                                                    </x-table-buttonGroup>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </table>
+                                </div>
+                            @else
+                                <x-notFound />
+                            @endif
+                        </div>
+                    </div>
+                </div>
+                <!-- Form -->
+                <div class="w-4/12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Admin {{ $update ? 'Update' : 'Insert' }}</h2>
+                        </div>
+                        <div class="card-body">
+                            <x-form-base
+                                action="{{ $update ? route('admins.update') : route('admins.store') }}"
+                                method="post" :updateData="$update ?? ''">
+                                <x-form-input label="name" id="name" name="name"
+                                    placeholder="Enter your name" :value="$update->name ?? old('name')" />
+                                <x-form-input label="email" id="email" name="email"
+                                    placeholder="Enter your email address" :value="$update->user->email ?? old('email')" />
+                                <div class="form-group">
+                                    <label>Roles</label>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        @if ($roles->isNotEmpty())
+                                            @foreach ($roles as $role)
+                                                <label class="custom-radio">
+                                                    <input type="radio" id="role_{{ $role->id }}" name="role"
+                                                        value="{{ $role->name }}"
+                                                        {{ empty($update) ? null : (in_array($role->name, $updateRoles) ? 'checked' : null) }}>
+                                                    <label for="role_{{ $role->id }}" class="capitalize">{{ $role->name }}</label>
+                                                </label>
+                                            @endforeach
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="mt-10">
+                                    <x-form-buttonGroup url="admins.create" :update="$update ?? ''" />
+                                </div>
+                            </x-form-base>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="mb-4">
-                <label for="email" class="block text-gray-700">Email Address</label>
-                <input id="email" type="email" name="email" required
-                       class="w-full px-3 py-1.5 border rounded @error('email') border-red-500 @enderror"
-                       value="{{ old('email') }}">
-                @error('email')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-            <div class="mb-6">
-                <label for="password" class="block text-gray-700">Password</label>
-                <input id="password" type="password" name="password" required
-                       class="w-full px-3 py-1.5 border rounded @error('password') border-red-500 @enderror">
-                @error('password')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-            <div class="mb-6">
-                <label for="password" class="block text-gray-700">Password</label>
-                <input id="password" type="password" name="password_confirmation" required
-                       class="w-full px-3 py-1.5 border rounded">
-            </div>
-            <div class="flex items-center justify-between">
-                <button type="submit"
-                        class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-                    Register
-                </button>
-                <a class="text-sm text-blue-500 hover:underline" href="{{ route('login') }}">
-                    Already registered? Login here.
-                </a>
-            </div>
-        </form>
+        </div>
     </div>
-</x-guest-layout>
+</x-app-layout>

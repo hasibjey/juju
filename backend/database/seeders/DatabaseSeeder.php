@@ -18,8 +18,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         $user = User::create([
             'name' => 'Admin',
             'email' => 'hasibjey@gmail.com',
@@ -55,5 +53,12 @@ class DatabaseSeeder extends Seeder
 
         // Assign the role to the user
         $user->assignRole('super admin');
+
+        $this->call([
+            DivisionSeed::class,
+            DistrictSeed::class,
+            UpazilaSeed::class,
+            SocialSeed::class
+        ]);
     }
 }

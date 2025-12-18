@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot name="title">Dashboard</x-slot>
+    <x-slot name="title">Permission</x-slot>
 
     <div class="h-screen-content overflow-auto">
         <!-- Breadcrumb -->

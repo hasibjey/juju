@@ -1,4 +1,4 @@
-export class xMultiImageUpload {
+class xMultiImageUpload {
     constructor({
         name = "image",
         containerSelector = ".single-image",

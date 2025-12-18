@@ -1,5 +1,6 @@
 import './bootstrap';
-import { xMultiImageUpload } from './x_multi_image_uploder';
+import xMultiImageUpload from './x_multi_image_uploder.js';
+import xMultiSelector from './x_multi_selector.js';
 
 import Alpine from 'alpinejs';
 
@@ -9,6 +10,7 @@ Alpine.start();
 
 if (typeof window !== 'undefined') {
     window.xMultiImageUpload = xMultiImageUpload;
+    window.xMultiSelector = xMultiSelector;
 }
 
 const zbItems = document.querySelectorAll(".zb-nav-item");
